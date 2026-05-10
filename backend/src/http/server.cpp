@@ -103,7 +103,6 @@ std::string Response::build() const {
         oss << key << ": " << value << "\r\n";
     }
     
-    oss << "Content-Length: " << body.size() << "\r\n";
     oss << "\r\n";
     oss << body;
     
@@ -141,7 +140,6 @@ Request Server::parse_request(const std::string& raw) {
         size_t query_pos = req.path.find('?');
         if (query_pos != std::string::npos) {
             req.query_string = req.path.substr(query_pos + 1);
-            req.path = req.path.substr(0, query_pos);
             parse_query_string(req.query_string, req.params);
         }
     }

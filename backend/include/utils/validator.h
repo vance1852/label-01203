@@ -33,7 +33,7 @@ public:
         
         try {
             int limit = std::stoi(limit_str);
-            if (limit <= 0) {
+            if (limit < 0) {
                 throw ValidationException("limit must be a positive integer");
             }
             if (limit > max_val) {

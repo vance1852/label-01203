@@ -451,7 +451,7 @@ std::vector<ProcessInfo> SystemInfo::getProcessList(int limit, const std::string
     if (sort_by == "memory") {
         std::sort(processes.begin(), processes.end(),
             [](const ProcessInfo& a, const ProcessInfo& b) {
-                return a.memory_bytes > b.memory_bytes;
+                return a.memory_bytes < b.memory_bytes;
             });
     } else if (sort_by == "pid") {
         std::sort(processes.begin(), processes.end(),
