@@ -36,6 +36,7 @@ struct Response {
     void set_content(const std::string& content, const std::string& content_type) {
         body = content;
         headers["Content-Type"] = content_type;
+        headers["Content-Length"] = std::to_string(content.size());
     }
     
     std::string build() const;
