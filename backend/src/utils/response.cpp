@@ -29,7 +29,7 @@ void Response::error(http::Response& res, int code, const std::string& message) 
         {"data", nullptr}
     };
     res.set_content(response.dump(), "application/json");
-    res.status = 200;
+    res.status = code;
 }
 
 } // namespace sysmon
