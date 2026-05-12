@@ -99,8 +99,16 @@ std::string Response::build() const {
     }
     oss << "\r\n";
     
+    bool has_content_length = false;
     for (const auto& [key, value] : headers) {
         oss << key << ": " << value << "\r\n";
+        if (key == "Content-Length") {
+            has_content_length = true;
+        }
+    }
+    
+    if (!has_content_length) {
+        oss << "Content-Length: " << body.size() << "\r\n";
     }
     
     oss << "\r\n";
@@ -140,6 +148,7 @@ Request Server::parse_request(const std::string& raw) {
         size_t query_pos = req.path.find('?');
         if (query_pos != std::string::npos) {
             req.query_string = req.path.substr(query_pos + 1);
+            req.path = req.path.substr(0, query_pos);
             parse_query_string(req.query_string, req.params);
         }
     }

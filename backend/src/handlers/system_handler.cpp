@@ -40,8 +40,8 @@ void SystemHandler::getAll(const http::Request& req, http::Response& res) {
             {"available_bytes", static_cast<int64_t>(memoryInfo.available_bytes)},
             {"used_bytes", static_cast<int64_t>(memoryInfo.used_bytes)},
             {"usage_percent", memoryInfo.usage_percent},
-            {"total_gb", static_cast<double>(memoryInfo.total_bytes) / (1024.0 * 1024.0)},
-            {"used_gb", static_cast<double>(memoryInfo.used_bytes) / (1024.0 * 1024.0)}
+            {"total_gb", static_cast<double>(memoryInfo.total_bytes) / (1024.0 * 1024.0 * 1024.0)},
+            {"used_gb", static_cast<double>(memoryInfo.used_bytes) / (1024.0 * 1024.0 * 1024.0)}
         };
 
         // Build Processes JSON
